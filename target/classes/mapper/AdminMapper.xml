@@ -23,9 +23,6 @@
             <if test="query.tel != null and query.tel.trim() != ''">
                 AND admin.tel LIKE CONCAT('%', #{query.tel}, '%')
             </if>
-            <if test="query.nickname != null and query.nickname.trim()  != ''">
-                AND admin.nickname LIKE CONCAT('%', #{query.nickname}, '%')
-            </if>
             <if test="query.status != null and query.status.trim()  != ''">
                 AND admin.status=#{query.status}
             </if>

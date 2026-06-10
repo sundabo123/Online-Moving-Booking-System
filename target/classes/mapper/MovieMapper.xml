@@ -39,9 +39,6 @@
             <if test="query.movieRegionId != null and query.movieRegionId != 0">
                 AND movie.movie_region_id = #{query.movieRegionId}
             </if>
-            <if test="query.id != null">
-                AND movie.id = #{query.id}
-            </if>
         </where>
     </sql>
 
