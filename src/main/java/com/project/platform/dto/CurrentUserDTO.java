@@ -1,0 +1,31 @@
+package com.project.platform.dto;
+
+import lombok.Data;
+
+@Data
+public class CurrentUserDTO {
+    private Integer id;
+    private String type;
+    private String username;
+    private String nickname;
+    private String avatarUrl;
+    private String tel;
+    private String email;
+
+    /**
+     * 余额
+     */
+    private Float balance;
+
+    /**
+     * 标签
+     */
+    private String label;
+    /**
+     * 地址
+     */
+    private String address;
+
+
+
+}

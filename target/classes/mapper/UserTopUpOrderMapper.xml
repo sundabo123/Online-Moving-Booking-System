@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.project.platform.mapper.UserTopUpOrderMapper">
+
+    <insert id="insert" parameterType="com.project.platform.entity.UserTopUpOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_top_up_order
+        (order_no, user_id, amount, provider, provider_trade_no, qr_content, status, expire_time, paid_time)
+        VALUES
+        (#{orderNo}, #{userId}, #{amount}, #{provider}, #{providerTradeNo}, #{qrContent}, #{status}, #{expireTime}, #{paidTime})
+    </insert>
+
+    <update id="updateById" parameterType="com.project.platform.entity.UserTopUpOrder">
+        UPDATE user_top_up_order
+        <set>
+            <if test="provider != null">
+                provider = #{provider},
+            </if>
+            <if test="providerTradeNo != null">
+                provider_trade_no = #{providerTradeNo},
+            </if>
+            <if test="qrContent != null">
+                qr_content = #{qrContent},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="expireTime != null">
+                expire_time = #{expireTime},
+            </if>
+            <if test="paidTime != null">
+                paid_time = #{paidTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="markPaid">
+        UPDATE user_top_up_order
+        SET status = 'PAID',
+            provider_trade_no = #{providerTradeNo},
+            paid_time = #{paidTime}
+        WHERE order_no = #{orderNo}
+          AND status = 'PENDING'
+    </update>
+</mapper>
